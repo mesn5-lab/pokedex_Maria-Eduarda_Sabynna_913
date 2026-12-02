@@ -147,7 +147,12 @@ function htmlDetalhe(pokemon, linkVoltar) {
 function obterRota() {
   // TODO 1: escreva seu código aqui
 
-  return { segmentos: [] }; // <- troque pelo array real
+  const segmentos = location.hash
+      .replace('#/', '')
+      .split('/')
+      .filter(Boolean);
+
+  return { segmentos}; 
 }
 
 /* ---------------------------------------------------------------------
@@ -162,7 +167,12 @@ async function roteador() {
   //   Se segmentos estiver vazio (ninguém digitou rota), redirecione
   //   para "#/lista" mudando location.hash e depois use "return".
 
-  // TODO 3: escolher a página.
+  if(segmentos.length === 0){
+    location.hash = '#/lista';
+    return; // o hashchange vai chamar o roteador de novo, já com a rota preenchida
+  }
+  
+    // TODO 3: escolher a página.
   //   const [pagina, parametro] = segmentos;
   //   - se pagina === 'lista'   -> await renderizarLista()
   //   - se pagina === 'pokemon' -> await renderizarDetalhe(parametro)
@@ -170,7 +180,15 @@ async function roteador() {
   //   Dica: use um switch ou if/else.
   //   Chame também atualizarMenu(pagina) (TODO 8).
 
-  app.innerHTML = htmlAviso('Roteador ainda não implementado (faça os TODOs 1, 2 e 3).');
+  const[pagina,parametro] = segmentos;
+  atualizarMenu(pagina);
+
+  switch(pagina){
+    case 'lista': await renderizarLista(); break;
+    case 'pokemon': await renderizarDetalhe(parametro); break;
+    default: renderizarNaoEncontrado(); break;
+  }
+
 }
 
 /* ---------------------------------------------------------------------
@@ -185,6 +203,8 @@ async function roteador() {
    --------------------------------------------------------------------- */
 
 // TODO 4: escreva seus addEventListener aqui
+window.addEventListener('load', roteador);
+window.addEventListener('hashchange', roteador);
 
 
 /* ---------------------------------------------------------------------

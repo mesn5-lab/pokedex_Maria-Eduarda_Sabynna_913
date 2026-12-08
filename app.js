@@ -224,22 +224,22 @@ window.addEventListener('hashchange', roteador);
 async function renderizarLista() {
   // TODO 5: escreva seu código aqui
 
-  app.innerHTML = htmlCarregando();
+  app.innerHTML = htmlCarregando(); //mostra carregamento
 
-  try{
-    const pokemons = await buscarListaPokemons();
+  try{ //testar e ver se tem algum erro
+    const pokemons = await buscarListaPokemons(); //esperar o tempo de carregamento
     const cards = pokemons
-        .map((pokemon) =>
-            criarCard(pokemon, '#/pokemon/' + pokemon.nome)
+        .map((pokemon) => //pega cada pokemon e transforma em um card html
+            criarCard(pokemon, '#/pokemon/' + pokemon.nome) //link de cada um
         )
-        .join('');
+        .join(''); //junta tudo em um texto só
 
-    app.innerHTML = `
+    app.innerHTML = ` 
         <h1>Pokémons</h1>
         <ul class="grade">
           ${cards}
-        </ul>`;
-  } catch (erro) {
+        </ul>`; //troca o carregamento pelo card pronto
+  } catch (erro) { //mostra o erro em vez de quebrar a pagina
     app.innerHTML = htmlErro(erro.message);
   }
 }
@@ -259,22 +259,22 @@ async function renderizarLista() {
 async function renderizarDetalhe(slug) {
   // TODO 6: escreva seu código aqui
 
-  if(!slug){
+  if(!slug){ //nome que veio da URL
     renderizarNaoEncontrado();
     return;
   }
 
-  app.innerHTML = htmlCarregando();
+  app.innerHTML = htmlCarregando(); 
 
   try{
-    const pokemon = await buscarPokemon(slug);
+    const pokemon = await buscarPokemon(slug); //busca os dados do pokemon na api
 
     if(pokemon === null){
         renderizarNaoEncontrado();
-        return;
+        return; //não existe
     }
 
-    app.innerHTML = htmlDetalhe(pokemon, '#/lista');
+    app.innerHTML = htmlDetalhe(pokemon, '#/lista'); //mostra a lista se deu tudo certo
   } catch (erro){
     app.innerHTML = htmlErro(erro.message);
   }
@@ -296,11 +296,11 @@ function renderizarNaoEncontrado() {
     <section class="aviso erro">
       <h1>Página não encontrada</h1>
       <p>
-        A rota <code>${location.hash}</code> não existe.
-      </p>
+        A rota <code>${location.hash /*coloca o endereço*/}</code> não existe.
+      </p> 
       
       <a href="#/lista">Voltar para a lista</a>
-    </section>`;
+    </section>`; //diz que não existe 
 
 }
 
@@ -316,12 +316,12 @@ function renderizarNaoEncontrado() {
 function atualizarMenu(pagina) {
   // TODO 8: escreva seu código aqui
 
-  const links = document.querySelectorAll('.menu a');
+  const links = document.querySelectorAll('.menu a'); //pega todos os links do menu
 
   links.forEach((link) => {
-    link.classList.toggle(
+    link.classList.toggle( //verdadeiro: adiciona; falso: remove
         'ativo',
-        link.dataset.pagina === pagina
+        link.dataset.pagina === pagina //lê o do html, compara com a página atual
     );
   });
 }
